@@ -1,0 +1,65 @@
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# Local datasets, checkpoints, and experiment artifacts
+data/
+outputs/
+checkpoints/
+runs/
+tmp/
+*.tar
+*.tar.gz
+*.zip
+
+# Notebook, editor, and operating-system state
+.ipynb_checkpoints/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# LaTeX build products (the checked-in .bbl is intentional)
+*.aux
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# Downloaded Springer template and regenerable working figures
+paper/springer_template_source/
+paper/main.pdf
+paper/figures/generated/
+paper/figures/qualitative/
+paper/figures/final_adaptive/
+
+# A vendored source tree must not retain its nested Git metadata
+vendor/accelerated_features/.git/
+
+# Upstream XFeat demo/training assets not used by CIR-Feat's runtime wrapper
+vendor/accelerated_features/assets/
+vendor/accelerated_features/figs/
+vendor/accelerated_features/notebooks/
+vendor/accelerated_features/third_party/
+vendor/accelerated_features/weights/xfeat-lighterglue.pt

@@ -1,0 +1,31 @@
+experiment:
+  name: frequency_gated_dynamic_seed0
+  seed: 0
+model:
+  variant: frequency_gated
+  adapter_width: 32
+  residual_init: 0.0
+data:
+  root: data/coco/val2017
+  image_size: [512, 512]
+  max_images: 2000
+  views_per_image: 2
+  validation_fraction: 0.1
+  corruptions: [gaussian_noise, motion_blur, jpeg, downsample, low_light]
+  severity_min: 1
+  severity_max: 4
+  dynamic_corruptions: true
+training:
+  epochs: 20
+  batch_size: 32
+  workers: 4
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  mixed_precision: true
+  grad_clip: 1.0
+loss:
+  descriptor: 1.0
+  reliability: 0.25
+  clean_preservation: 0.5
+output:
+  directory: outputs/training/frequency_gated_dynamic_seed0

@@ -1,0 +1,45 @@
+experiment:
+  name: frequency_gated_local_seed0
+  seed: 0
+model:
+  variant: frequency_gated
+  adapter_width: 32
+  residual_init: 0.0
+data:
+  root: data/coco/val2017
+  image_size: [512, 512]
+  max_images: 2000
+  views_per_image: 2
+  validation_fraction: 0.1
+  corruptions:
+    - gaussian_noise
+    - motion_blur
+    - jpeg
+    - downsample
+    - low_light
+    - defocus_blur
+    - poisson_noise
+    - contrast_reduction
+    - brightness_reduction
+    - color_desaturation
+  severity_min: 1
+  severity_max: 5
+  dynamic_corruptions: true
+  balanced_corruptions: true
+  severity_schedule: [[0.0, 2], [0.3, 4], [0.7, 5]]
+training:
+  epochs: 20
+  batch_size: 32
+  workers: 4
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  mixed_precision: true
+  grad_clip: 1.0
+loss:
+  descriptor: 0.5
+  local_descriptor: 0.5
+  reliability: 0.25
+  clean_preservation: 0.5
+  gate_identity: 0.1
+output:
+  directory: outputs/training/frequency_gated_local_seed0
